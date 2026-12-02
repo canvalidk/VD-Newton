@@ -118,6 +118,30 @@ normal production surfaces. Apply this handoff policy to new documents and
 documents the user identifies for transfer; do not bulk-move historical
 handoffs solely because the new policy exists.
 
+## 2026-11-05 receipt closed on GitHub — 2026-12-02
+
+The user approved clearing the copies VD-docs had already taken ("go ahead").
+Applied [PASS_RECEIPT_2026-11-05.md](https://github.com/canvalidk/VD-docs/blob/b982d2e/outbox/VD-Newton/PASS_RECEIPT_2026-11-05.md).
+The Newton-side cleanup recorded in that receipt had never been pushed, so on
+`main` @ `5b8145e` all ten files were still in `pass to VD-docs/`.
+
+Each file was checked against the receipt's full SHA-256 before removal, and all
+matched. The eight files below were deleted from `pass to VD-docs/` (git history
+keeps them):
+
+- rows 1–7 (ingested): the three 2026-09-08 Theory records,
+  `THEORY_LOGICAL_STRUCTURE_2026-11-05.md`, the two 2026-09-09 haze sources and
+  the 2026-09-09 remainder-triplet proposal. Their homes are the VD-docs paths in
+  the receipt;
+- row 10 (declined): `Mass estimator equation/equation.svg`. The tracked copy is
+  byte-identical (`33440e89a20e…`) to `docs/mass_estimator_equation/equation.svg`
+  in `canvalidk/Mass-estimator-testor`.
+
+**Still in `pass to VD-docs/`, held at source:**
+`NML3_MEMBERSHIP_AND_SUMMATION_LOOPS_2026-09-07.md` and
+`NML3_INTERMEDIATE_EXPRESSION_TWO_APPROACHES_2026-09-09.md` (receipt rows 8–9).
+The user has not yet decided where they belong.
+
 ## 2026-09-23 receipts reconciled; verified copies moved to `to delete/`
 
 The user asked for one folder holding files that are definitely safe to delete,
