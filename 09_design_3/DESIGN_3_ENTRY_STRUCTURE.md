@@ -27,6 +27,13 @@ The K labels follow the [Design 2.1 kinematic draft](https://github.com/canvalid
 | E4 | `free-particle` | Newton I triplet. State the motion required of a free particle in an inertial frame. | `inertial-frame`, `point-particle`, `uniform-motion` | Installed / 18 |
 | E5 | `inertial-frame` | Inertial-frame wall. Express the frame approximation used for this analysis. | `acceleration`, `reference-frame` | Installed / 19 |
 | E6 | `free-particle` | Free-particle wall. Identify the absence of influence for material and massless particles. | `point-particle`, `trajectory` | Installed / 20 |
+| E7 | `inertial-acceleration-material-object` | Newton II chimney. Read the object's acceleration from its trajectory in an inertial frame. | `acceleration`, `inertial-frame`, `time`, `trajectory` | Installed / 21 |
+| E8 | `inertial-acceleration-material-object` | Newton II triplet. Divide net force by inertial mass. | `inertial-mass-material-object`, `net-force-material-object` | Installed / 22 |
+| E9 | `net-force-material-object` | Newton II triplet. Multiply inertial acceleration by inertial mass. | `inertial-acceleration-material-object`, `inertial-mass-material-object` | Installed / 23 |
+| E10 | `inertial-mass-material-object` | Newton II triplet. Solve for positive mass with exact inputs. If either input is measured, use the specified joint estimator. | `inertial-acceleration-material-object`, `net-force-material-object` | Installed / 24 |
+| E11 | `net-force-material-object` | Net-force wall. Recognize the supplied vector for the combined influence of all other objects. | `inertial-frame` | Installed / 25 |
+
+In E10, `mass_estimator(F, a)` names an external operation. Until a method is specified, the measured branch leaves the call unevaluated.
 
 ## First trace to describe
 

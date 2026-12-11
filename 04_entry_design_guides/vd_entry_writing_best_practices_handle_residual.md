@@ -28,9 +28,12 @@ For every candidate entry, ask:
 ```text
 If a competent interpreter reaches this entry during a lazy trace, what will
 this string make them do next?
+
+Once the daughter headwords have been replaced, does the remaining string
+tell the interpreter what to do?
 ```
 
-If the answer is vague, or if the string encourages the interpreter to import
+If either answer is vague, or if the string encourages the interpreter to import
 ordinary textbook knowledge that is not in the demand chain, the entry is not
 yet good enough.
 

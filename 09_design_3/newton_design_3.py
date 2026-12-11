@@ -134,6 +134,42 @@ NEWTON_ENTRIES: list[tuple[str, str]] = [
         "A point-particle whose trajectory is uninfluenced by other objects. It may "
         "represent a material-object or a massless particle such as a photon.",
     ),
+    # E7
+    (
+        "inertial-acceleration-material-object",
+        "For a material-object with a trajectory described in an inertial-frame, the "
+        "acceleration read from that trajectory at a selected time.",
+    ),
+    # E8
+    (
+        "inertial-acceleration-material-object",
+        "For one material-object, its net-force-material-object divided by its "
+        "inertial-mass-material-object.",
+    ),
+    # E9
+    (
+        "net-force-material-object",
+        "For one material-object, its inertial-mass-material-object times its "
+        "inertial-acceleration-material-object.",
+    ),
+    # E10
+    (
+        "inertial-mass-material-object",
+        "For one material-object, F = net-force-material-object and a = "
+        "inertial-acceleration-material-object.\n"
+        "If both are exact, the admissible values of m are the positive scalar "
+        "solutions of F = m a. Nonzero codirectional vectors give m = ‖F‖/‖a‖. Two "
+        "zero vectors admit every positive m. All other exact pairs admit none.\n"
+        "If either is measured, the value is the point estimate of m from the "
+        "specified joint estimator mass_estimator(F, a), with the same constraint on "
+        "the underlying vectors.",
+    ),
+    # E11
+    (
+        "net-force-material-object",
+        "The vector in newtons supplied for a material-object in an inertial-frame "
+        "to represent the combined influence of all other objects on it.",
+    ),
 ]
 
 
