@@ -32,8 +32,16 @@ The K labels follow the [Design 2.1 kinematic draft](https://github.com/canvalid
 | E9 | `net-force-material-object` | Newton II triplet. Multiply inertial acceleration by inertial mass. | `inertial-acceleration-material-object`, `inertial-mass-material-object` | Installed / 23 |
 | E10 | `inertial-mass-material-object` | Newton II triplet. Solve for positive mass with exact inputs. If either input is measured, use the specified joint estimator. | `inertial-acceleration-material-object`, `net-force-material-object` | Installed / 24 |
 | E11 | `net-force-material-object` | Net-force wall. Recognize the supplied vector for the combined influence of all other objects. | `inertial-frame` | Installed / 25 |
+| P-FS1 | `net-force-material-object` | Force-Sum triplet. Add haze once to the total explicit contribution at n = 0. | `contribution_n`, `haze` | Installed / 26 |
+| P-FS2 | `contribution_n` | Force-Sum triplet. At n = 0 only, subtract haze from net force. | `haze`, `net-force-material-object` | Installed / 27 |
+| P-FS3 | `haze` | Force-Sum triplet. Subtract the total explicit contribution from net force to find the required haze. | `contribution_n`, `net-force-material-object` | Installed / 28 |
+| P-FS4 | `haze` | Haze wall. Constrain the combined influence of unnamed interactions to the independently supplied set S. | None | Installed / 29 |
 
 In E10, `mass_estimator(F, a)` names an external operation. Until a method is specified, the measured branch leaves the call unevaluated.
+
+For classroom questions that assume zero haze, supply `S = {0}` in P-FS4, where 0 is the zero vector. If the question leaves haze unspecified, keep it in the expression. P-FS3 gives the haze required for agreement. P-FS4 lets the interpreter check whether that value is admissible.
+
+E12 (the inertial-mass wall) and P-I1 (recursive contribution) remain drafts. The interpreter checks the `n = 0` restriction on P-FS2. The installed entries do not yet expand a contribution over individual interactions.
 
 ## First trace to describe
 

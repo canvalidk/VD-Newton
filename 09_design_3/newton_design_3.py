@@ -170,6 +170,32 @@ NEWTON_ENTRIES: list[tuple[str, str]] = [
         "The vector in newtons supplied for a material-object in an inertial-frame "
         "to represent the combined influence of all other objects on it.",
     ),
+    # P-FS1
+    (
+        "net-force-material-object",
+        "For one material-object in a given force account, its haze plus its "
+        "contribution_0.",
+    ),
+    # P-FS2
+    (
+        "contribution_n",
+        "Only when n = 0, the net-force-material-object minus the haze for the "
+        "same object and account.",
+    ),
+    # P-FS3
+    (
+        "haze",
+        "For one material-object in a given force account, its net-force-material-object "
+        "minus (its contribution_0).",
+    ),
+    # P-FS4
+    (
+        "haze",
+        "For a material-object, the vector H in newtons representing the combined "
+        "influence of interactions left unnamed in its force account. H ∈ S, where "
+        "S is the set of admissible vectors supplied independently for the question "
+        "and interval.",
+    ),
 ]
 
 
